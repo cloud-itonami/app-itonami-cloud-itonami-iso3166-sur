@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RegulatoryFact } from './RegulatoryFact.js';
+import type { Iso3166SurConceptNode } from './Iso3166SurConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,43 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CultureProfile {
+export namespace Iso3166SurCrosswalkEdge {
   export type PropertyKeys =
-    | 'citationLanguagePolicy'
-    | 'colonialHeritage'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'iso3166Code'
-    | 'officialLanguage'
-    | 'profileId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly contextualizedFacts: RegulatoryFact.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166SurConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CitationLanguagePolicy'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly citationLanguagePolicy: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ColonialHeritage'
+     *   display name: 'ConceptNodeId'
      */
-    readonly colonialHeritage: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -73,21 +82,33 @@ export namespace CultureProfile {
     /**
      *   property status: active
      *
-     *   display name: 'Iso3166Code'
+     *   display name: 'MappingRelation'
      */
-    readonly iso3166Code: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OfficialLanguage'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly officialLanguage: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProfileId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly profileId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,35 +124,35 @@ export namespace CultureProfile {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CultureProfile, CultureProfile.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166SurCrosswalkEdge, Iso3166SurCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CultureProfile.Props = keyof CultureProfile.Props,
-  > = $Osdk.Instance<CultureProfile, OPTIONS, K>;
+    K extends keyof Iso3166SurCrosswalkEdge.Props = keyof Iso3166SurCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166SurCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CultureProfile.Props = keyof CultureProfile.Props,
+    K extends keyof Iso3166SurCrosswalkEdge.Props = keyof Iso3166SurCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CultureProfile extends $ObjectTypeDefinition {
+export interface Iso3166SurCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CultureProfile';
-  primaryKeyApiName: 'profileId';
+  apiName: 'Iso3166SurCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CultureProfile.ObjectSet;
-    props: CultureProfile.Props;
-    linksType: CultureProfile.Links;
-    strictProps: CultureProfile.StrictProps;
-    requiredProps: 'profileId';
-    apiName: 'CultureProfile';
-    description: 'Cultural and linguistic context profile for Suriname, capturing Dutch-language primacy and local business customs.';
-    displayName: 'Cultural & Language Profile';
+    objectSet: Iso3166SurCrosswalkEdge.ObjectSet;
+    props: Iso3166SurCrosswalkEdge.Props;
+    linksType: Iso3166SurCrosswalkEdge.Links;
+    strictProps: Iso3166SurCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166SurCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-SUR concepts to external registries.';
+    displayName: 'ISO3166-SUR Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,36 +160,42 @@ export interface CultureProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      contextualizedFacts: $ObjectMetadata.Link<RegulatoryFact, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166SurConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'profileId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CitationLanguagePolicy'
+       *   display name: 'CanonicalTargetId'
        */
-      citationLanguagePolicy: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ColonialHeritage'
+       *   display name: 'ConceptNodeId'
        */
-      colonialHeritage: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +217,33 @@ export interface CultureProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Iso3166Code'
+       *   display name: 'MappingRelation'
        */
-      iso3166Code: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OfficialLanguage'
+       *   display name: 'OntologyVerificationState'
        */
-      officialLanguage: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProfileId'
+       *   display name: 'RepositoryAnchorId'
        */
-      profileId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,21 +257,21 @@ export interface CultureProfile extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CultureProfile';
+    rid: 'ri.Iso3166SurCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'profileId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CultureProfile = {
+export const Iso3166SurCrosswalkEdge = {
   type: 'object',
-  apiName: 'CultureProfile',
+  apiName: 'Iso3166SurCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'profileId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CultureProfile',
+    rid: 'ri.Iso3166SurCrosswalkEdge',
   },
-} satisfies CultureProfile & { internalDoNotUseMetadata: { rid: string } } as CultureProfile;
+} satisfies Iso3166SurCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166SurCrosswalkEdge;
